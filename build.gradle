@@ -1,0 +1,5 @@
+// NE METTEZ RIEN D'AUTRE QUE CECI (ou un code similaire avec 'plugins')
+
+plugins {
+ alias(libs.plugins.android.application) apply false
+}

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Retour à la couleur violette d'origine pour le fond des boutons -->
+    <solid android:color="#4A148C" />
+
+    <!-- Coins très arrondis pour une forme de pilule -->
+    <corners android:radius="100dp" />
+
+</shape>

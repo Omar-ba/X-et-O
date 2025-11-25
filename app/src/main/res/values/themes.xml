@@ -1,0 +1,42 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Thème de base de l'application -->
+    <style name="Base.Theme.Projet" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Personnalisation minimale pour garder un style épuré -->
+        <item name="colorPrimary">@color/purple_500</item>
+        <!-- Couleur pour les contrôles comme les RadioButton -->
+        <item name="colorControlNormal">@color/purple_200</item>
+        <item name="colorControlActivated">@color/white</item>
+    </style>
+
+    <style name="Theme.Projet" parent="Base.Theme.Projet" />
+
+    <!-- Style pour les boutons de l'écran principal (utilise le drawable violet) -->
+    <style name="CustomButtonStyle">
+        <item name="android:background">@drawable/button_custom_shape</item>
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingBottom">12dp</item>
+    </style>
+
+    <!-- Style pour les boutons de la grille de jeu -->
+    <style name="GridButton">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_columnWeight">1</item>
+        <item name="android:layout_rowWeight">1</item>
+        <item name="android:background">@android:color/transparent</item>
+
+        <!-- === MODIFICATION DU STYLE DE X ET O === -->
+        <item name="android:textColor">@color/white</item>
+        <item name="android:textSize">60sp</item> <!-- Taille légèrement augmentée -->
+        <item name="android:textStyle">bold</item>
+        <!-- Ajout d'une ombre pour un effet de lueur -->
+        <item name="android:shadowColor">#80FFFFFF</item> <!-- Ombre blanche semi-transparente -->
+        <item name="android:shadowDx">0</item>
+        <item name="android:shadowDy">0</item>
+        <item name="android:shadowRadius">12</item>
+        <!-- === FIN DE LA MODIFICATION === -->
+    </style>
+</resources>

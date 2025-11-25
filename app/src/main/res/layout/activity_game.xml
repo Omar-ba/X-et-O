@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient"
+    tools:context=".GameActivity">
+
+    <!-- Image de fond -->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/image"
+        android:scaleType="centerCrop"
+        android:contentDescription="Image de fond"/>
+
+    <!-- Voile sombre pour améliorer la lisibilité du texte sur l'image -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000"/>
+
+    <!-- Grand XO en arrière-plan (semi-transparent) -->
+    <ImageView
+        android:layout_width="420dp"
+        android:layout_height="420dp"
+        android:layout_centerInParent="true"
+        android:alpha="0.08"
+        android:src="@drawable/ic_xo_big"
+        android:contentDescription=""/>
+
+    <!-- Bandeau supérieur avec les joueurs et le bouton Home -->
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="20dp">
+
+        <TextView
+            android:id="@+id/tvPlayer1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Player X"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"/>
+
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:id="@+id/tvPlayer2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Player O"
+            android:textColor="@android:color/white"
+            android:textSize="20sp"
+            android:textStyle="bold"/>
+
+        <ImageButton
+            android:id="@+id/btnHome"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="16dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Retour à l'accueil"
+            android:src="@drawable/ic_home"
+            android:tint="@android:color/white" />
+    </LinearLayout>
+
+    <!-- Indicateur de la partie en cours -->
+    <TextView
+        android:id="@+id/tvRound"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/top_bar"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="10dp"
+        android:text="Partie 1 / 5"
+        android:textColor="@android:color/white"
+        android:textSize="22sp"
+        android:textStyle="bold"/>
+
+    <!-- ▼▼▼ BLOC MIS À JOUR AVEC LE COMPTEUR DE NULS ▼▼▼ -->
+    <!-- Compteurs de victoires et matchs nuls pour le tournoi -->
+    <LinearLayout
+        android:id="@+id/winsContainer"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/tvRound"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvWinsX"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Victoires X: 0"
+            android:textColor="#B3FFFFFF"
+            android:textSize="16sp"/>
+
+        <!-- TEXTVIEW AJOUTÉ POUR LES MATCHS NULS -->
+        <TextView
+            android:id="@+id/tvDraws"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:layout_marginEnd="24dp"
+            android:text="Nuls: 0"
+            android:textColor="#B3FFFFFF"
+            android:textSize="16sp"/>
+
+        <TextView
+            android:id="@+id/tvWinsO"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Victoires O: 0"
+            android:textColor="#B3FFFFFF"
+            android:textSize="16sp"/>
+    </LinearLayout>
+    <!-- ▲▲▲ FIN DU BLOC MIS À JOUR ▲▲▲ -->
+
+
+    <!-- Conteneur de la grille de jeu -->
+    <RelativeLayout
+        android:id="@+id/boardContainer"
+        android:layout_width="330dp"
+        android:layout_height="330dp"
+        android:layout_centerInParent="true"
+        android:background="@drawable/rounded_board"
+        android:padding="10dp">
+
+        <!-- Lignes de la grille (visuel) -->
+        <View android:layout_width="3dp" android:layout_height="match_parent" android:layout_marginStart="108dp" android:background="#80FFFFFF" />
+        <View android:layout_width="3dp" android:layout_height="match_parent" android:layout_marginStart="218dp" android:background="#80FFFFFF" />
+        <View android:layout_width="match_parent" android:layout_height="3dp" android:layout_marginTop="108dp" android:background="#80FFFFFF" />
+        <View android:layout_width="match_parent" android:layout_height="3dp" android:layout_marginTop="218dp" android:background="#80FFFFFF" />
+
+        <!-- Grille pour les boutons interactifs -->
+        <GridLayout
+            android:id="@+id/grid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:columnCount="3"
+            android:rowCount="3">
+
+            <Button android:id="@+id/b00" style="@style/GridButton"/>
+            <Button android:id="@+id/b01" style="@style/GridButton"/>
+            <Button android:id="@+id/b02" style="@style/GridButton"/>
+            <Button android:id="@+id/b10" style="@style/GridButton"/>
+            <Button android:id="@+id/b11" style="@style/GridButton"/>
+            <Button android:id="@+id/b12" style="@style/GridButton"/>
+            <Button android:id="@+id/b20" style="@style/GridButton"/>
+            <Button android:id="@+id/b21" style="@style/GridButton"/>
+            <Button android:id="@+id/b22" style="@style/GridButton"/>
+        </GridLayout>
+    </RelativeLayout>
+
+    <!-- Bouton pour réinitialiser le tournoi -->
+    <ImageButton
+        android:id="@+id/btnReset"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentBottom="true"
+        android:layout_margin="16dp"
+        android:src="@drawable/ic_reset"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:tint="@android:color/white"
+        android:contentDescription="Réinitialiser le tournoi"/>
+
+</RelativeLayout>

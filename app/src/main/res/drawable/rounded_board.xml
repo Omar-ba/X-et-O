@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Fond gris foncé semi-transparent, neutre et moderne -->
+    <solid android:color="#4D000000" /> <!-- Noir avec 30% d'opacité -->
+
+    <!-- Coins arrondis -->
+    <corners android:radius="20dp" />
+
+</shape>

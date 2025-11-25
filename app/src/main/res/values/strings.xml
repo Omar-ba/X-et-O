@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">XOTournoi</string>
+    <string name="play">Jouer</string>
+    <string name="last_scores">Retrouver les scores</string>
+    <string-array name="games_array">
+        <item>5</item>
+        <item>10</item>
+        <item>15</item>
+    </string-array>
+</resources>
